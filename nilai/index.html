@@ -4,6 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    if (
+      location.protocol !== 'file:' &&
+      !location.pathname.endsWith('/') &&
+      !location.pathname.endsWith('.html')
+    ) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
   <meta name="description"
     content="Portal pengecekan Nilai Harian, PTS, dan PAS siswa kelas XI RPL SMK Negeri 40 Jakarta untuk mata pelajaran Pemrograman Web dan CMS." />
   <title>Nilai XI RPL — SMK Negeri 40 Jakarta</title>
