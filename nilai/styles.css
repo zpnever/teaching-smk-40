@@ -19,6 +19,13 @@
   --terracotta-soft: #f7e8df;
   --terracotta-border: #dfb39b;
 
+  /* Distinct editorial crimson red for scores < 78 (WCAG AA/AAA contrast on blush & cream) */
+  --crimson: #b92b27;
+  --crimson-dark: #8e1b18;
+  --crimson-soft: #fdecec;
+  --crimson-surface: #fff6f6;
+  --crimson-border: #e5a3a1;
+
   --sage: #6d7454;
   --sage-dark: #434a31;
   --sage-soft: #eaece1;
@@ -1117,13 +1124,30 @@ input {
   border-color: var(--terracotta);
 }
 
+.threshold-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.threshold-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--crimson);
+  flex-shrink: 0;
+}
+
 /* Filter Chips */
 .filter-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  padding-bottom: 0.7rem;
 }
 
 .filter-chip {
@@ -1188,16 +1212,168 @@ input {
   grid-area: 1 / 1;
 }
 
-.panel-inner {
-  padding-top: 1.65rem;
+.subject-panel:not([hidden]) {
+  position: relative;
+  z-index: 1;
 }
 
-.panel-header {
+.subject-panel[hidden] {
+  pointer-events: none;
+  align-self: start;
+}
+
+.panel-inner {
+  padding-top: 1.65rem;
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
+  gap: 2.1rem;
+}
+
+.block-header {
+  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.block-eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.exam-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.exam-card {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.35rem 1.55rem;
+  background: var(--bg-paper-soft);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.exam-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(25, 34, 29, 0.08);
+}
+
+.exam-card--low {
+  background: var(--crimson-surface);
+  border-color: var(--crimson-border);
+  border-inline-start: 4px solid var(--crimson);
+}
+
+.exam-card--low:hover {
+  border-color: var(--crimson);
+}
+
+.exam-card--missing {
+  background: #fdf8f4;
+  border-color: var(--terracotta-border);
+  border-inline-start: 4px solid var(--terracotta);
+}
+
+.exam-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.exam-code {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.exam-card--low .exam-code {
+  color: var(--crimson-dark);
+}
+
+.exam-card--missing .exam-code {
+  color: var(--terracotta-dark);
+}
+
+.exam-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.18;
+  color: var(--ink);
+}
+
+.exam-card-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 5.5rem;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px dashed var(--rule);
+}
+
+.exam-card--low .exam-card-score {
+  border-inline-start-color: var(--crimson-border);
+}
+
+.exam-card--missing .exam-card-score {
+  border-inline-start-color: var(--terracotta-border);
+}
+
+.exam-score-value {
+  font-family: var(--font-serif);
+  font-size: 2.95rem;
+  font-weight: 600;
+  line-height: 0.94;
+  color: var(--forest);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.exam-score-value--low {
+  color: var(--crimson);
+}
+
+.exam-score-value--empty {
+  color: var(--terracotta);
+}
+
+/* Nilai Harian Sub-section inside Tab Panel */
+.nh-block {
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.nh-block-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
   margin-bottom: 1.25rem;
+}
+
+.nh-heading-row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
 }
 
 .panel-heading {
@@ -1216,11 +1392,11 @@ input {
 }
 
 .panel-range {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   color: var(--ink-muted);
-  padding: 0.28rem 0.7rem;
+  padding: 0.24rem 0.68rem;
   border: 1px solid var(--rule);
   border-radius: var(--radius-pill);
   background: var(--bg-paper-soft);
@@ -1261,6 +1437,24 @@ input {
 
 .nh-card--missing:hover {
   border-color: var(--terracotta);
+}
+
+.nh-card--low {
+  background: var(--crimson-surface);
+  border-color: var(--crimson-border);
+  border-inline-start: 3.5px solid var(--crimson);
+}
+
+.nh-card--low:hover {
+  border-color: var(--crimson);
+}
+
+.nh-card--low .nh-code {
+  color: var(--crimson-dark);
+}
+
+.nh-card--low .nh-card-score {
+  border-inline-start-color: var(--crimson-border);
 }
 
 .nh-card--highlight {
@@ -1346,6 +1540,12 @@ input {
   border: 1px solid var(--terracotta-border);
 }
 
+.status-pill--low {
+  background: var(--crimson-soft);
+  color: var(--crimson-dark);
+  border: 1px solid var(--crimson-border);
+}
+
 /* Editorial Score Column */
 .nh-card-score {
   display: flex;
@@ -1382,6 +1582,10 @@ input {
 
 .score-value--empty {
   color: var(--terracotta);
+}
+
+.score-value--low {
+  color: var(--crimson);
 }
 
 /* Empty Filter State */
@@ -1567,12 +1771,25 @@ input {
     display: none;
   }
 
+  .exam-grid,
   .nh-grid {
     grid-template-columns: 1fr;
   }
 
+  .exam-card {
+    padding: 1.15rem 1.25rem;
+  }
+
+  .exam-score-value {
+    font-size: 2.55rem;
+  }
+
   .controls-bar {
     align-items: stretch;
+  }
+
+  .threshold-legend {
+    padding-bottom: 0.65rem;
   }
 
   .subject-tab {
@@ -1580,10 +1797,11 @@ input {
     padding-inline: 0.75rem;
   }
 
-  .panel-header {
+  .block-header,
+  .nh-block-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .search-field {
@@ -1643,6 +1861,7 @@ input {
   }
 
   .nh-card,
+  .exam-card,
   .pill-btn,
   .missing-jump-btn {
     transition: none;

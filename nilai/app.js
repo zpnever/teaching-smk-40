@@ -6,7 +6,8 @@
     return;
   }
 
-  const DEFAULT_TITLE = 'Nilai Harian XI RPL — SMK Negeri 40 Jakarta';
+  const DEFAULT_TITLE = 'Nilai XI RPL — SMK Negeri 40 Jakarta';
+  const MIN_PASSING_SCORE = DATA.meta?.minPassingScore ?? 78;
 
   // State
   const state = {
@@ -48,18 +49,19 @@
     },
     webPanelSub: document.getElementById('web-panel-sub'),
     cmsPanelSub: document.getElementById('cms-panel-sub'),
+    examGrids: {
+      web: document.getElementById('exam-grid-web'),
+      cms: document.getElementById('exam-grid-cms'),
+    },
     grids: {
       web: document.getElementById('grid-web'),
       cms: document.getElementById('grid-cms'),
     },
-    filterButtons: [
-      document.getElementById('filter-all'),
-      document.getElementById('filter-missing'),
-      document.getElementById('filter-graded'),
-    ],
-    countAll: document.getElementById('count-all'),
-    countMissing: document.getElementById('count-missing'),
-    countGraded: document.getElementById('count-graded'),
+    filterGroups: {
+      web: document.querySelector('[data-filter-group="web"]'),
+      cms: document.querySelector('[data-filter-group="cms"]'),
+    },
+    filterButtons: Array.from(document.querySelectorAll('.filter-chip[data-filter]')),
   };
 
   // -------------------------------------------------------------------------
@@ -86,6 +88,15 @@
 
   function padTwo(num) {
     return String(num).padStart(2, '0');
+  }
+
+  function formatScore(val) {
+    if (val === null || val === undefined) return '—';
+    return String(val).replace('.', ',');
+  }
+
+  function isBelowThreshold(val) {
+    return typeof val === 'number' && !Number.isNaN(val) && val < MIN_PASSING_SCORE;
   }
 
   // Debounced screen-reader announcement to avoid speech queue spam
@@ -183,6 +194,24 @@
       dot.setAttribute('r', '0.6');
       dot.setAttribute('fill', 'currentColor');
       svg.append(circle, line1, dot);
+    } else if (type === 'low') {
+      svg.setAttribute('viewBox', '0 0 16 16');
+      svg.setAttribute('width', '13');
+      svg.setAttribute('height', '13');
+      svg.setAttribute('stroke-width', '1.8');
+      const tri = document.createElementNS(ns, 'path');
+      tri.setAttribute('d', 'M7.15 2.45L1.65 12.1A1 1 0 0 0 2.5 13.6h11a1 1 0 0 0 .85-1.5L8.85 2.45a1 1 0 0 0-1.7 0Z');
+      const line = document.createElementNS(ns, 'line');
+      line.setAttribute('x1', '8');
+      line.setAttribute('y1', '6');
+      line.setAttribute('x2', '8');
+      line.setAttribute('y2', '9.2');
+      const dot = document.createElementNS(ns, 'circle');
+      dot.setAttribute('cx', '8');
+      dot.setAttribute('cy', '11.4');
+      dot.setAttribute('r', '0.55');
+      dot.setAttribute('fill', 'currentColor');
+      svg.append(tri, line, dot);
     } else if (type === 'banner-alert') {
       svg.setAttribute('viewBox', '0 0 24 24');
       svg.setAttribute('width', '22');
@@ -501,6 +530,94 @@
     el.missingBanner.appendChild(box);
   }
 
+  function renderExamGrid(student, subjectKey) {
+    const grid = el.examGrids[subjectKey];
+    if (!grid) return;
+
+    const exams = student.exams?.[subjectKey] || {};
+    const items = [
+      { key: 'pts', code: 'PTS', title: 'Penilaian Tengah Semester', value: exams.pts },
+      { key: 'pas', code: 'PAS', title: 'Penilaian Akhir Semester', value: exams.pas },
+    ];
+
+    grid.textContent = '';
+    const frag = document.createDocumentFragment();
+
+    items.forEach((item) => {
+      const isMissing = item.value === null || item.value === undefined;
+      const isLow = !isMissing && isBelowThreshold(item.value);
+
+      const card = document.createElement('article');
+      card.className = isMissing
+        ? 'exam-card exam-card--missing'
+        : isLow
+          ? 'exam-card exam-card--low'
+          : 'exam-card';
+      card.id = `exam-${subjectKey}-${item.key}`;
+
+      const body = document.createElement('div');
+      body.className = 'exam-card-body';
+
+      const codeSpan = document.createElement('span');
+      codeSpan.className = 'exam-code';
+      codeSpan.textContent = item.code;
+
+      const title = document.createElement('h4');
+      title.className = 'exam-title';
+      title.textContent = item.title;
+
+      const statusRow = document.createElement('div');
+      statusRow.className = 'nh-status-row';
+
+      const statusPill = document.createElement('span');
+      if (isMissing) {
+        statusPill.className = 'status-pill status-pill--missing';
+        statusPill.appendChild(createSvgIcon('alert'));
+      } else if (isLow) {
+        statusPill.className = 'status-pill status-pill--low';
+        statusPill.appendChild(createSvgIcon('low'));
+      } else {
+        statusPill.className = 'status-pill status-pill--graded';
+        statusPill.appendChild(createSvgIcon('check'));
+      }
+
+      const statusText = document.createElement('span');
+      statusText.textContent = isMissing
+        ? 'Belum Ada Nilai'
+        : isLow
+          ? `Di Bawah ${MIN_PASSING_SCORE}`
+          : 'Sudah Dinilai';
+      statusPill.appendChild(statusText);
+      statusRow.appendChild(statusPill);
+
+      body.append(codeSpan, title, statusRow);
+
+      const scoreCol = document.createElement('div');
+      scoreCol.className = 'exam-card-score';
+
+      const scoreLabel = document.createElement('span');
+      scoreLabel.className = 'score-label';
+      scoreLabel.textContent = 'Nilai';
+
+      const scoreValue = document.createElement('span');
+      scoreValue.className = isMissing
+        ? 'exam-score-value exam-score-value--empty'
+        : isLow
+          ? 'exam-score-value exam-score-value--low'
+          : 'exam-score-value';
+      scoreValue.textContent = formatScore(item.value);
+      if (isMissing) {
+        scoreValue.setAttribute('aria-label', 'Belum ada nilai');
+      }
+
+      scoreCol.append(scoreLabel, scoreValue);
+      card.append(body, scoreCol);
+      frag.appendChild(card);
+    });
+
+    grid.appendChild(frag);
+  }
+
   function renderSubjectGrid(student, subjectKey) {
     const grid = el.grids[subjectKey];
     const subjectMeta = DATA.subjects[subjectKey];
@@ -547,9 +664,14 @@
     tasks.forEach((task) => {
       const val = scores[task.code];
       const isMissing = val === null || val === undefined;
+      const isLow = !isMissing && isBelowThreshold(val);
 
       const card = document.createElement('article');
-      card.className = isMissing ? 'nh-card nh-card--missing' : 'nh-card';
+      card.className = isMissing
+        ? 'nh-card nh-card--missing'
+        : isLow
+          ? 'nh-card nh-card--low'
+          : 'nh-card';
       card.id = `card-${subjectKey}-${task.code}`;
 
       const body = document.createElement('div');
@@ -580,13 +702,23 @@
       statusRow.className = 'nh-status-row';
 
       const statusPill = document.createElement('span');
-      statusPill.className = isMissing
-        ? 'status-pill status-pill--missing'
-        : 'status-pill status-pill--graded';
-      statusPill.appendChild(createSvgIcon(isMissing ? 'alert' : 'check'));
+      if (isMissing) {
+        statusPill.className = 'status-pill status-pill--missing';
+        statusPill.appendChild(createSvgIcon('alert'));
+      } else if (isLow) {
+        statusPill.className = 'status-pill status-pill--low';
+        statusPill.appendChild(createSvgIcon('low'));
+      } else {
+        statusPill.className = 'status-pill status-pill--graded';
+        statusPill.appendChild(createSvgIcon('check'));
+      }
 
       const statusText = document.createElement('span');
-      statusText.textContent = isMissing ? 'Belum Ada Nilai' : 'Sudah Dinilai';
+      statusText.textContent = isMissing
+        ? 'Belum Ada Nilai'
+        : isLow
+          ? `Di Bawah ${MIN_PASSING_SCORE}`
+          : 'Sudah Dinilai';
       statusPill.appendChild(statusText);
       statusRow.appendChild(statusPill);
 
@@ -600,8 +732,12 @@
       scoreLabel.textContent = 'Nilai';
 
       const scoreValue = document.createElement('span');
-      scoreValue.className = isMissing ? 'score-value score-value--empty' : 'score-value';
-      scoreValue.textContent = isMissing ? '—' : String(val);
+      scoreValue.className = isMissing
+        ? 'score-value score-value--empty'
+        : isLow
+          ? 'score-value score-value--low'
+          : 'score-value';
+      scoreValue.textContent = formatScore(val);
       if (isMissing) {
         scoreValue.setAttribute('aria-label', 'Belum ada nilai');
       }
@@ -617,10 +753,17 @@
 
   function updateFilterCounts() {
     if (!state.selectedStudent) return;
-    const stat = getSubjectSummary(state.selectedStudent, state.activeSubject);
-    el.countAll.textContent = String(stat.total);
-    el.countMissing.textContent = String(stat.missing);
-    el.countGraded.textContent = String(stat.graded);
+    ['web', 'cms'].forEach((subjectKey) => {
+      const group = el.filterGroups[subjectKey];
+      if (!group) return;
+      const stat = getSubjectSummary(state.selectedStudent, subjectKey);
+      const countAll = group.querySelector('[data-count="all"]');
+      const countMissing = group.querySelector('[data-count="missing"]');
+      const countGraded = group.querySelector('[data-count="graded"]');
+      if (countAll) countAll.textContent = String(stat.total);
+      if (countMissing) countMissing.textContent = String(stat.missing);
+      if (countGraded) countGraded.textContent = String(stat.graded);
+    });
   }
 
   function updateTabBadges(webStat, cmsStat) {
@@ -694,15 +837,17 @@
 
     el.overallSummary.append(metricGraded, sep, metricMissing);
 
-    // Banner, tabs, grids
+    // Banner, tabs, exams, and NH grids
     renderMissingBanner(student, webStat, cmsStat);
     updateTabBadges(webStat, cmsStat);
     updateFilterCounts();
+    renderExamGrid(student, 'web');
+    renderExamGrid(student, 'cms');
     renderSubjectGrid(student, 'web');
     renderSubjectGrid(student, 'cms');
 
     // Update page title
-    document.title = `${student.displayName} — Nilai Harian XI RPL`;
+    document.title = `${student.displayName} — Nilai XI RPL`;
   }
 
   function selectStudent(student, { scrollToResults = true } = {}) {

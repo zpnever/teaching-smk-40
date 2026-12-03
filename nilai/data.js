@@ -1,12 +1,13 @@
-// Data Nilai Harian XI RPL — SMK Negeri 40 Jakarta (TP 2026/2027)
-// Dihasilkan dari NILAI WEB.csv, NILAI CMS.csv (tanpa NH1 CMS), dan nama-nh.md
+// Data Nilai Harian, PTS, dan PAS XI RPL — SMK Negeri 40 Jakarta (TP 2026/2027)
+// Sumber: NILAI WEB.csv, NILAI CMS.csv (tanpa NH1 CMS), Rekap_Penilaian_Per_Peserta (PAS CMS), dan nama-nh.md
 window.NILAI_DATA = {
   "meta": {
     "school": "SMK Negeri 40 Jakarta",
     "className": "XI Rekayasa Perangkat Lunak",
     "shortClass": "XI RPL",
     "academicYear": "2026 / 2027",
-    "totalStudents": 36
+    "totalStudents": 36,
+    "minPassingScore": 78
   },
   "subjects": {
     "web": {
@@ -158,6 +159,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 81,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 87.5,
+          "pas": 87.5
+        },
+        "cms": {
+          "pts": 91.5,
+          "pas": 87.5
+        }
       }
     },
     {
@@ -188,6 +199,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 80,
+          "pas": 72.5
+        },
+        "cms": {
+          "pts": 83.5,
+          "pas": 97.5
+        }
       }
     },
     {
@@ -218,6 +239,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 90,
+          "pas": 92.5
+        },
+        "cms": {
+          "pts": 87.5,
+          "pas": 82.5
+        }
       }
     },
     {
@@ -248,6 +279,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 65,
+          "pas": 72.5
+        },
+        "cms": {
+          "pts": 91,
+          "pas": 90
+        }
       }
     },
     {
@@ -278,6 +319,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 67.6,
+          "pas": 55
+        },
+        "cms": {
+          "pts": 59.5,
+          "pas": 67.5
+        }
       }
     },
     {
@@ -308,6 +359,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 88,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 55,
+          "pas": 30
+        },
+        "cms": {
+          "pts": 76,
+          "pas": 55
+        }
       }
     },
     {
@@ -338,6 +399,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 81,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 52.5,
+          "pas": 45
+        },
+        "cms": {
+          "pts": 84,
+          "pas": 42.5
+        }
       }
     },
     {
@@ -368,6 +439,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 70,
+          "pas": 67.5
+        },
+        "cms": {
+          "pts": 80,
+          "pas": 82.5
+        }
       }
     },
     {
@@ -398,6 +479,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 80,
+          "pas": 70
+        },
+        "cms": {
+          "pts": 81.5,
+          "pas": 92.5
+        }
       }
     },
     {
@@ -428,6 +519,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 70,
+          "pas": 52.5
+        },
+        "cms": {
+          "pts": 83,
+          "pas": 82.5
+        }
       }
     },
     {
@@ -458,6 +559,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 77.5,
+          "pas": 67.5
+        },
+        "cms": {
+          "pts": 69,
+          "pas": 70
+        }
       }
     },
     {
@@ -488,6 +599,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 62.5,
+          "pas": 52.5
+        },
+        "cms": {
+          "pts": 63,
+          "pas": 62.5
+        }
       }
     },
     {
@@ -518,6 +639,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 97.5,
+          "pas": 90
+        },
+        "cms": {
+          "pts": 96,
+          "pas": 97.5
+        }
       }
     },
     {
@@ -548,6 +679,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 67.5,
+          "pas": 50
+        },
+        "cms": {
+          "pts": 87,
+          "pas": 82.5
+        }
       }
     },
     {
@@ -578,6 +719,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 90,
+          "pas": 75
+        },
+        "cms": {
+          "pts": 86,
+          "pas": 95
+        }
       }
     },
     {
@@ -608,6 +759,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 67.5,
+          "pas": 32.5
+        },
+        "cms": {
+          "pts": 50,
+          "pas": 65
+        }
       }
     },
     {
@@ -638,6 +799,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 60,
+          "pas": 55
+        },
+        "cms": {
+          "pts": 81.5,
+          "pas": 72.5
+        }
       }
     },
     {
@@ -668,6 +839,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 85,
+          "pas": 87.5
+        },
+        "cms": {
+          "pts": 87.5,
+          "pas": 95
+        }
       }
     },
     {
@@ -698,6 +879,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 97.5,
+          "pas": 97.5
+        },
+        "cms": {
+          "pts": 98.5,
+          "pas": 100
+        }
       }
     },
     {
@@ -728,6 +919,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 77.5,
+          "pas": 70
+        },
+        "cms": {
+          "pts": 80,
+          "pas": 90
+        }
       }
     },
     {
@@ -758,6 +959,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 82.5,
+          "pas": 85
+        },
+        "cms": {
+          "pts": 78,
+          "pas": 95
+        }
       }
     },
     {
@@ -788,6 +999,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 80,
+          "pas": 72.5
+        },
+        "cms": {
+          "pts": 80,
+          "pas": 97.5
+        }
       }
     },
     {
@@ -818,6 +1039,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 87.5,
+          "pas": 85
+        },
+        "cms": {
+          "pts": 85,
+          "pas": 92.5
+        }
       }
     },
     {
@@ -848,6 +1079,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 85,
+          "pas": 97.5
+        },
+        "cms": {
+          "pts": 84.5,
+          "pas": 97.5
+        }
       }
     },
     {
@@ -878,6 +1119,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 47.5,
+          "pas": 100
+        },
+        "cms": {
+          "pts": 83.5,
+          "pas": 97.5
+        }
       }
     },
     {
@@ -908,6 +1159,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 62.5,
+          "pas": 82.5
+        },
+        "cms": {
+          "pts": 81,
+          "pas": 80
+        }
       }
     },
     {
@@ -938,6 +1199,16 @@ window.NILAI_DATA = {
         "NH4": 90,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 75,
+          "pas": 80
+        },
+        "cms": {
+          "pts": 81,
+          "pas": 72.5
+        }
       }
     },
     {
@@ -968,6 +1239,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 70,
+          "pas": 62.5
+        },
+        "cms": {
+          "pts": 82,
+          "pas": 80
+        }
       }
     },
     {
@@ -998,6 +1279,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 92.5,
+          "pas": 90
+        },
+        "cms": {
+          "pts": 83,
+          "pas": 100
+        }
       }
     },
     {
@@ -1028,6 +1319,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 70,
+          "pas": 87.5
+        },
+        "cms": {
+          "pts": 87.5,
+          "pas": 100
+        }
       }
     },
     {
@@ -1058,6 +1359,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 90,
+          "pas": 85
+        },
+        "cms": {
+          "pts": 80,
+          "pas": 85
+        }
       }
     },
     {
@@ -1088,6 +1399,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 88,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 95,
+          "pas": 75
+        },
+        "cms": {
+          "pts": 73,
+          "pas": 72.5
+        }
       }
     },
     {
@@ -1118,6 +1439,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 88,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 75,
+          "pas": 70
+        },
+        "cms": {
+          "pts": 81,
+          "pas": 80
+        }
       }
     },
     {
@@ -1148,6 +1479,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": null,
         "NH6": null
+      },
+      "exams": {
+        "web": {
+          "pts": 55,
+          "pas": 35
+        },
+        "cms": {
+          "pts": 53,
+          "pas": 57.5
+        }
       }
     },
     {
@@ -1178,6 +1519,16 @@ window.NILAI_DATA = {
         "NH4": 85,
         "NH5": 81,
         "NH6": 88
+      },
+      "exams": {
+        "web": {
+          "pts": 80,
+          "pas": 92.5
+        },
+        "cms": {
+          "pts": 86,
+          "pas": 92.5
+        }
       }
     },
     {
@@ -1208,6 +1559,16 @@ window.NILAI_DATA = {
         "NH4": null,
         "NH5": 81,
         "NH6": 81
+      },
+      "exams": {
+        "web": {
+          "pts": 75,
+          "pas": 97.5
+        },
+        "cms": {
+          "pts": 95.5,
+          "pas": 92.5
+        }
       }
     }
   ]
